@@ -1,0 +1,128 @@
+openapi: '3.0.3'
+info:
+  title: Yandex Sprint 2
+  version: '1.0'
+
+paths:
+  /messages/{fromUser}/to/{toUser}:
+    post:
+      tags:
+        - messages
+      operationId: WriteMessage
+      parameters:
+        - name: fromUser
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: toUser
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          text/plain:
+            schema:
+              type: string
+  /blocked-words:
+    get:
+      tags:
+        - blocked-words
+      operationId: ListBlockedWords
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+    post:
+      tags:
+        - blocked-words
+      operationId: CreateBlockedWord
+      requestBody:
+        required: true
+        content:
+          text/plain:
+            schema:
+              type: string
+      responses:
+        '200':
+          description: Ok
+  /blocked-words/{word}:
+    delete:
+      tags:
+        - blocked-words
+      operationId: DeleteBlockedWord
+      parameters:
+        - name: word
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Ok
+
+  /users/{userId}/blocked:
+    get:
+      tags:
+        - user
+      operationId: ListBlockedUsers
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+    post:
+      tags:
+        - user
+      operationId: BlockUser
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          text/plain:
+            schema:
+              type: string
+      responses:
+        '200':
+          description: Ok
+  /users/{userId}/blocked/{userToUnblock}:
+    delete:
+      tags:
+        - user
+      operationId: UnblockUser
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: userToUnblock
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: OK
